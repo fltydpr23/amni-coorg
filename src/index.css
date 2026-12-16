@@ -73,3 +73,202 @@
     transform: scaleY(1);
   }
 }
+
+/* ── Floating CTA Pills (Native Amni Editorial Language) ───── */
+.cta-pill-dock {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(76px, 7.8vw, 90px);
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.cta-pill-dock.is-visible {
+  pointer-events: auto;
+}
+
+/* Entrance — matches SlideSection & footer reveal (cubic-bezier(0.16, 1, 0.3, 1)) */
+.luxury-pill-slot {
+  display: flex;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-pill-dock.is-visible .luxury-pill-slot {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.cta-pill-dock.is-visible .luxury-pill-slot:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+/* Uniform matte charcoal-earth capsule (#0c0b09 + #c8b89a + #f5f0e8) */
+.luxury-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-block: 9px;
+  padding-inline-start: 17px;
+  padding-inline-end: 19px;
+  border-radius: 999px;
+  background-color: rgba(12, 11, 9, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 184, 154, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 240, 232, 0.05),
+    0 6px 20px -4px rgba(0, 0, 0, 0.5);
+  color: rgba(245, 240, 232, 0.82);
+  text-decoration: none;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transform: scale(1);
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+/* Invisible 44px+ accessible touch target without adding visual dead space */
+.luxury-pill::after {
+  content: '';
+  position: absolute;
+  inset: -7px -3px;
+  border-radius: 999px;
+}
+
+.luxury-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #c8b89a;
+  opacity: 0.85;
+  transition:
+    color 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.luxury-pill__label {
+  display: inline-block;
+  text-box: trim-both cap alphabetic;
+}
+
+.luxury-pill__label--mobile {
+  display: none;
+}
+
+/* Hover — mirrors the Ritual Intro overlay's subtle candlelight luminescence */
+@media (hover: hover) and (pointer: fine) {
+  .cta-pill-dock.is-visible .luxury-pill:hover {
+    background-color: rgba(12, 11, 9, 0.88);
+    border-color: rgba(200, 184, 154, 0.48);
+    color: #f5f0e8;
+    text-shadow: 0 0 16px rgba(245, 240, 232, 0.32);
+    box-shadow:
+      inset 0 1px 0 rgba(245, 240, 232, 0.1),
+      0 10px 26px -4px rgba(0, 0, 0, 0.65);
+  }
+
+  .cta-pill-dock.is-visible .luxury-pill:hover .luxury-pill__icon {
+    color: #f5f0e8;
+    opacity: 1;
+  }
+}
+
+/* Tactile press response */
+.cta-pill-dock.is-visible .luxury-pill:active {
+  transform: scale(0.96);
+  background-color: rgba(12, 11, 9, 0.94);
+  border-color: rgba(200, 184, 154, 0.55);
+  color: #f5f0e8;
+}
+
+.luxury-pill:focus-visible {
+  outline: 1.5px solid #c8b89a;
+  outline-offset: 3px;
+}
+
+/* Tablet Portrait Clearance above "As seen on" corner mark */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .cta-pill-dock {
+    bottom: 96px;
+  }
+}
+
+/* Mobile Layout — Sleek, Tightly Tailored Side-by-Side Capsules */
+@media (max-width: 767px) {
+  .cta-pill-dock {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .luxury-pill {
+    padding-block: 8.5px;
+    padding-inline-start: 13.5px;
+    padding-inline-end: 15px;
+    gap: 6.5px;
+    font-size: 9.5px;
+    letter-spacing: 0.17em;
+  }
+
+  .luxury-pill::after {
+    inset: -7.5px -2px;
+  }
+
+  .luxury-pill__label--desktop {
+    display: none;
+  }
+
+  .luxury-pill__label--mobile {
+    display: inline;
+  }
+}
+
+@media (max-width: 359px) {
+  .cta-pill-dock {
+    gap: 8px;
+  }
+
+  .luxury-pill {
+    padding-block: 8px;
+    padding-inline-start: 11px;
+    padding-inline-end: 12px;
+    gap: 5px;
+    font-size: 8.75px;
+    letter-spacing: 0.13em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-pill-slot,
+  .luxury-pill,
+  .luxury-pill__icon {
+    transition: opacity 0.25s ease, color 0.25s ease;
+    transform: none !important;
+  }
+}

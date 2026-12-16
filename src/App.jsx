@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-// Custom SVG Instagram icon
-const InstagramIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+// Hairline SVG icons (1.2px stroke matched to site's fine 1px–1.5px linework)
+const InstagramIcon = ({ size = 12.5 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.85" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const MailIcon = ({ size = 12.5 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+    <path d="M3.5 6.25L12 12.5l8.5-6.25" />
   </svg>
 );
 
@@ -342,37 +349,36 @@ export default function App() {
         </button>
       </nav>
 
-      {/* ── Invitation Pill (Floating CTA) ──────────────── */}
-      <div style={{
-        position: 'fixed', bottom: 'clamp(64px, 8vw, 80px)', left: '50%', 
-        transform: current === sections.length - 1 
-          ? 'translateX(-50%) translateY(0)' 
-          : 'translateX(-50%) translateY(20px)',
-        zIndex: 50, transition: 'opacity 0.8s ease, transform 0.8s ease',
-        opacity: current === sections.length - 1 ? 1 : 0,
-        pointerEvents: current === sections.length - 1 ? 'all' : 'none',
-      }}>
-        <a 
-          href="mailto:amni.coorg@gmail.com?subject=Requesting%20an%20Invitation%20to%20Amni"
-          style={{
-            display: 'inline-block',
-            textDecoration: 'none',
-            background: 'rgba(245, 240, 232, 0.08)',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(245, 240, 232, 0.15)',
-            color: '#f5f0e8',
-            padding: '12px 24px',
-            borderRadius: '100px',
-            fontSize: 10,
-            letterSpacing: '0.25em',
-            textTransform: 'uppercase',
-            cursor: 'pointer',
-            transition: 'all 0.4s ease',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          Request an Invitation
-        </a>
+      {/* ── Invitation Pills (Floating Dual CTA) ────────── */}
+      <div
+        className={`cta-pill-dock${current === sections.length - 1 ? ' is-visible' : ''}`}
+        inert={current !== sections.length - 1}
+      >
+        <div className="luxury-pill-slot">
+          <a
+            href="https://ig.me/m/amni.coorg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="luxury-pill"
+          >
+            <span className="luxury-pill__icon">
+              <InstagramIcon />
+            </span>
+            <span className="luxury-pill__label luxury-pill__label--desktop">Request via Instagram</span>
+            <span className="luxury-pill__label luxury-pill__label--mobile">Request via IG</span>
+          </a>
+        </div>
+        <div className="luxury-pill-slot">
+          <a
+            href="mailto:amni.coorg@gmail.com?subject=Requesting%20an%20Invitation%20to%20Amni"
+            className="luxury-pill"
+          >
+            <span className="luxury-pill__icon">
+              <MailIcon />
+            </span>
+            <span className="luxury-pill__label">Request via Email</span>
+          </a>
+        </div>
       </div>
 
       {/* ── Fullscreen Menu Overlay ───────────────────── */}
@@ -648,13 +654,18 @@ function SlideSection({ sec, index, isActive, isMobile, onScrollNext, setRef }) 
 
         {sec.type === 'contact' && (
           <div style={{ textAlign: 'left', width: '100%' }}>
-            <p style={{ fontSize: 9, letterSpacing: '0.5em', color: '#c8b89a', marginBottom: 20 }}>ENQUIRE</p>
+            <p style={{ fontSize: 9, letterSpacing: '0.5em', color: '#c8b89a', marginBottom: isMobile ? 14 : 20 }}>ENQUIRE</p>
             <h2 style={{
               fontFamily: "'Playfair Display', serif",
               fontSize: 'clamp(40px, 8vw, 100px)',
-              fontWeight: 400, lineHeight: 0.9, color: '#f5f0e8', margin: '0 0 40px 0'
+              fontWeight: 400, lineHeight: 0.9, color: '#f5f0e8', margin: isMobile ? '0 0 28px 0' : '0 0 40px 0'
             }}>Return to<br /><em style={{ fontStyle: 'italic', color: '#c8b89a' }}>the Rhythm</em></h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px', marginBottom: 60 }}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: isMobile ? '20px' : '32px',
+              marginBottom: isMobile ? 104 : 60
+            }}>
               <ContactLink label="Email" value="amni.coorg@gmail.com" href="mailto:amni.coorg@gmail.com?subject=Requesting%20an%20Invitation%20to%20Amni" />
               <ContactLink label="Phone" value="+91 89215 69235" href="tel:+918921569235" />
               <ContactLink label="Instagram" value="@amni.coorg" href="https://www.instagram.com/amni.coorg/" />
