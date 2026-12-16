@@ -1,18 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-// Hairline SVG icons (1.2px stroke matched to site's fine 1px–1.5px linework)
+// Hairline SVG Instagram icon (1.2px stroke matched to site's fine 1px–1.5px linework)
 const InstagramIcon = ({ size = 12.5 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />
     <circle cx="12" cy="12" r="4" />
     <circle cx="17.5" cy="6.5" r="0.85" fill="currentColor" stroke="none" />
-  </svg>
-);
-
-const MailIcon = ({ size = 12.5 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
-    <path d="M3.5 6.25L12 12.5l8.5-6.25" />
   </svg>
 );
 
@@ -349,7 +342,7 @@ export default function App() {
         </button>
       </nav>
 
-      {/* ── Invitation Pills (Floating Dual CTA) ────────── */}
+      {/* ── Invitation Pill (Floating Instagram CTA) ────── */}
       <div
         className={`cta-pill-dock${current === sections.length - 1 ? ' is-visible' : ''}`}
         inert={current !== sections.length - 1}
@@ -364,19 +357,7 @@ export default function App() {
             <span className="luxury-pill__icon">
               <InstagramIcon />
             </span>
-            <span className="luxury-pill__label luxury-pill__label--desktop">Request via Instagram</span>
-            <span className="luxury-pill__label luxury-pill__label--mobile">Request via IG</span>
-          </a>
-        </div>
-        <div className="luxury-pill-slot">
-          <a
-            href="mailto:amni.coorg@gmail.com?subject=Requesting%20an%20Invitation%20to%20Amni"
-            className="luxury-pill"
-          >
-            <span className="luxury-pill__icon">
-              <MailIcon />
-            </span>
-            <span className="luxury-pill__label">Request via Email</span>
+            <span className="luxury-pill__label">Request via Instagram</span>
           </a>
         </div>
       </div>
@@ -394,8 +375,8 @@ export default function App() {
         {[
           { label: 'Arrive', index: 0 },
           { label: 'Story', index: 2 },
-          { label: 'Sanctuary', index: 8 },
-          { label: 'Enquire', index: 9 }
+          { label: 'Sanctuary', index: 9 },
+          { label: 'Enquire', index: 10 }
         ].map((item, i) => (
           <button
             key={i}

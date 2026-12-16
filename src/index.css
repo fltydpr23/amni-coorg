@@ -74,17 +74,16 @@
   }
 }
 
-/* ── Floating CTA Pills (Native Amni Editorial Language) ───── */
+/* ── Floating CTA Pill (Native Amni Editorial Language) ────── */
 .cta-pill-dock {
   position: fixed;
   left: 50%;
-  bottom: clamp(76px, 7.8vw, 90px);
+  bottom: clamp(74px, 7.8vw, 88px);
   transform: translateX(-50%);
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   pointer-events: none;
 }
 
@@ -107,11 +106,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-.cta-pill-dock.is-visible .luxury-pill-slot:nth-child(2) {
-  transition-delay: 80ms;
-}
-
-/* Uniform matte charcoal-earth capsule (#0c0b09 + #c8b89a + #f5f0e8) */
+/* Matte charcoal-earth capsule (#0c0b09 + #c8b89a + #f5f0e8) */
 .luxury-pill {
   position: relative;
   display: inline-flex;
@@ -155,7 +150,7 @@
 .luxury-pill::after {
   content: '';
   position: absolute;
-  inset: -7px -3px;
+  inset: -7px -4px;
   border-radius: 999px;
 }
 
@@ -174,10 +169,6 @@
 .luxury-pill__label {
   display: inline-block;
   text-box: trim-both cap alphabetic;
-}
-
-.luxury-pill__label--mobile {
-  display: none;
 }
 
 /* Hover — mirrors the Ritual Intro overlay's subtle candlelight luminescence */
@@ -211,56 +202,22 @@
   outline-offset: 3px;
 }
 
-/* Tablet Portrait Clearance above "As seen on" corner mark */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .cta-pill-dock {
-    bottom: 96px;
-  }
-}
-
-/* Mobile Layout — Sleek, Tightly Tailored Side-by-Side Capsules */
 @media (max-width: 767px) {
   .cta-pill-dock {
-    width: max-content;
-    max-width: calc(100vw - 24px);
     bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-    gap: 10px;
   }
 
   .luxury-pill {
     padding-block: 8.5px;
-    padding-inline-start: 13.5px;
-    padding-inline-end: 15px;
-    gap: 6.5px;
-    font-size: 9.5px;
-    letter-spacing: 0.17em;
+    padding-inline-start: 16px;
+    padding-inline-end: 18px;
+    gap: 7.5px;
+    font-size: 9.75px;
+    letter-spacing: 0.22em;
   }
 
   .luxury-pill::after {
-    inset: -7.5px -2px;
-  }
-
-  .luxury-pill__label--desktop {
-    display: none;
-  }
-
-  .luxury-pill__label--mobile {
-    display: inline;
-  }
-}
-
-@media (max-width: 359px) {
-  .cta-pill-dock {
-    gap: 8px;
-  }
-
-  .luxury-pill {
-    padding-block: 8px;
-    padding-inline-start: 11px;
-    padding-inline-end: 12px;
-    gap: 5px;
-    font-size: 8.75px;
-    letter-spacing: 0.13em;
+    inset: -7.5px -4px;
   }
 }
 
